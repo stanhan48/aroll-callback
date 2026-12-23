@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aroll — OAuth Redirect</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 360px;
+      width: 100%;
+      background: #111114;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
+    p { font-size: 13px; color: #a1a1aa; margin: 0 0 18px; line-height: 1.5; }
+    a.btn {
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: #f4f4f5;
+      color: #09090b;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #71717a; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Aroll</h1>
+    <p>Presmerovávam prihlásenie späť do aplikácie Aroll v tvojom iPhone…</p>
+    <a id="open-link" class="btn" href="aroll://oauth/callback">Otvoriť Aroll</a>
+    <div id="status" class="mono">Čakám na autorizačný kód…</div>
+  </div>
+  <script>
+    (function () {
+      const search = window.location.search || "";
+      const hash = window.location.hash || "";
+      const target = "aroll://oauth/callback" + search + hash;
+      const link = document.getElementById("open-link");
+      const status = document.getElementById("status");
+      link.href = target;
+      if (search.includes("code=") || hash.includes("access_token=")) {
+        status.textContent = "Kód prijatý — otváram aplikáciu.";
+        window.location.replace(target);
+      } else {
+        status.textContent = "Žiadny OAuth parameter v URL.";
+      }
+    })();
+  </script>
+</body>
+</html>
